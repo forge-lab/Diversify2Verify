@@ -19,13 +19,32 @@ We also construct a verification-oriented benchmark of 73 tasks over integers, a
   - `contracts/` — representation-specific contract files (`list` and `array`).
   - `implementations/` — generated recursive and imperative array/list solutions.
   - `verification/` — initial and repaired artifacts (`initial`, `repair1`, `repair2`) with verification logs and results.
+- `logs.tar.xz` — compressed execution-log archive for the Codex/Why3 generation and repair runs.
+  - archive root: `logs/`
+  - top-level stages: `stage1/`, `stage2/`, `stage3/`
+  - organization inside each stage: representation (`array`, `list`), implementation style (`recursive`, `imperative` when applicable), benchmark slug, and run kind (`initial`, `repair`, `repair1`, `repair2`, or mode-specific run folders)
+  - typical archived files: `prompt.md`, `codex.stdout.jsonl`, `codex.final.md`, `codex.stderr.log`, generated `.mlw` files, `.verify.log` files, typecheck reports, repair reports, patches, and Why3 session artifacts
 - `LICENSE` — MIT license.
 
 ## Quick start
 
 1. Open one of the HTML reports to view summary and per-benchmark results.
-2. Browse `dataset/` task directories to inspect generated `.mlw` programs, logs, and contracts for each repair stage.
-3. Inspect `verification/` folders for `.verify.log` files and repaired outputs that show verification outcomes per representation.
+2. Browse `dataset/` task directories to inspect generated `.mlw` programs, contracts, and per-stage verification outputs.
+3. Inspect each task's `verification/` folders for `.verify.log` files and repaired outputs that show verification outcomes per representation.
+4. To inspect archived execution logs after extracting the archive, unpack `logs.tar.xz` and browse the resulting `logs/` tree.
+
+## Log archive
+
+The repository is intended to be distributed with `logs.tar.xz` rather than a checked-in `logs/` directory.
+
+The archive contains the detailed run artifacts for the staged pipeline, including:
+
+- Stage 1 contract-generation runs and repairs
+- Stage 2 implementation-generation runs
+- Stage 3 verification-generation runs and repair passes
+- Codex prompts, stdout/stderr captures, final responses, verifier inputs, generated Why3 files, verification logs, typecheck outputs, repair decisions, and patch diffs
+
+After extraction, the archive expands to a top-level `logs/` directory.
 
 ## Public release notes
 
